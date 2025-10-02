@@ -23,33 +23,37 @@ export class HttpExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       status = exception.getStatus();
       const exceptionResponse = exception.getResponse();
-      
+
       if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
         const responseObj = exceptionResponse as any;
-        
+
         if (responseObj.success === false && responseObj.error) {
           response.status(status).json(responseObj);
           return;
         }
-        
+
         if (responseObj.message) {
-          message = Array.isArray(responseObj.message) 
-            ? responseObj.message.join(', ') 
+          message = Array.isArray(responseObj.message)
+            ? responseObj.message.join(', ')
             : responseObj.message;
-          
+
           if (Array.isArray(responseObj.message)) {
             details = { validationErrors: responseObj.message };
           }
         }
-        
+
         if (responseObj.error && responseObj.error !== 'Bad Request') {
           code = responseObj.error;
         } else {
-          code = status === HttpStatus.BAD_REQUEST ? 'VALIDATION_ERROR' : 'HTTP_ERROR';
+          code =
+            status === HttpStatus.BAD_REQUEST
+              ? 'VALIDATION_ERROR'
+              : 'HTTP_ERROR';
         }
       } else {
         message = exception.message;
-        code = status === HttpStatus.BAD_REQUEST ? 'VALIDATION_ERROR' : 'HTTP_ERROR';
+        code =
+          status === HttpStatus.BAD_REQUEST ? 'VALIDATION_ERROR' : 'HTTP_ERROR';
       }
     } else if (exception instanceof Error) {
       message = exception.message;

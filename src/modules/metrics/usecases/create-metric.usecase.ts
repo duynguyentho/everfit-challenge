@@ -6,7 +6,10 @@ import { MetricResponseDto } from '../dto/metric-response.dto';
 import { Metric } from '../entities/metric.entity';
 import { isValidUnit } from '../utils/unit-validation.util';
 import { mapToResponseDto } from '../mappers/metric.mapper';
-import { ValidationError, DatabaseError } from '../../../common/errors/custom-errors';
+import {
+  ValidationError,
+  DatabaseError,
+} from '../../../common/errors/custom-errors';
 
 @Injectable()
 export class CreateMetricUseCase {
@@ -40,10 +43,9 @@ export class CreateMetricUseCase {
       if (error instanceof ValidationError) {
         throw error;
       }
-      throw new DatabaseError(
-        'Failed to save metric to database',
-        { originalError: error.message },
-      );
+      throw new DatabaseError('Failed to save metric to database', {
+        originalError: error.message,
+      });
     }
   }
 }

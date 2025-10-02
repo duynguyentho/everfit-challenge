@@ -11,9 +11,8 @@ export function convertDistance(
   fromUnit: DistanceUnit,
   toUnit: DistanceUnit,
 ): number {
-  // Ensure value is a number
   const numValue = typeof value === 'string' ? parseFloat(value) : value;
-  
+
   if (isNaN(numValue)) {
     throw new ConversionError(`Invalid numeric value: ${value}`, {
       value,
@@ -21,7 +20,7 @@ export function convertDistance(
       toUnit,
     });
   }
-  
+
   const baseValue = numValue * DISTANCE_CONVERSION_FACTORS[fromUnit];
 
   return baseValue / DISTANCE_CONVERSION_FACTORS[toUnit];
@@ -33,10 +32,9 @@ export function convertTemperature(
   toUnit: TemperatureUnit,
 ): number {
   let celsius: number;
-  
-  // Ensure value is a number
+
   const numValue = typeof value === 'string' ? parseFloat(value) : value;
-  
+
   if (isNaN(numValue)) {
     throw new ConversionError(`Invalid numeric value: ${value}`, {
       value,
@@ -44,7 +42,7 @@ export function convertTemperature(
       toUnit,
     });
   }
-  
+
   switch (fromUnit) {
     case TemperatureUnit.CELSIUS:
       celsius = numValue;

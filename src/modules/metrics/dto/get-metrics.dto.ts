@@ -1,6 +1,10 @@
 import { IsString, IsEnum, IsOptional, IsNotEmpty } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { MetricType, DistanceUnit, TemperatureUnit } from '../enums/metrics.enum';
+import {
+  MetricType,
+  DistanceUnit,
+  TemperatureUnit,
+} from '../enums/metrics.enum';
 
 export class GetMetricsDto {
   @ApiProperty({

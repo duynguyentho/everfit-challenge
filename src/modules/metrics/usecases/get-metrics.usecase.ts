@@ -6,7 +6,10 @@ import { MetricResponseDto } from '../dto/metric-response.dto';
 import { Metric } from '../entities/metric.entity';
 import { convertValue } from '../utils/unit-conversion.util';
 import { mapToResponseDto } from '../mappers/metric.mapper';
-import { DatabaseError, ValidationError } from '../../../common/errors/custom-errors';
+import {
+  DatabaseError,
+  ValidationError,
+} from '../../../common/errors/custom-errors';
 
 @Injectable()
 export class GetMetricsUseCase {
@@ -20,10 +23,10 @@ export class GetMetricsUseCase {
       const { userId, metricType, unit } = getMetricsDto;
 
       if (!userId || !metricType) {
-        throw new ValidationError(
-          'userId and metricType are required',
-          { userId, metricType },
-        );
+        throw new ValidationError('userId and metricType are required', {
+          userId,
+          metricType,
+        });
       }
 
       const metrics = await this.metricsRepository.find({
@@ -63,10 +66,9 @@ export class GetMetricsUseCase {
       if (error instanceof ValidationError) {
         throw error;
       }
-      throw new DatabaseError(
-        'Failed to retrieve metrics from database',
-        { originalError: error.message },
-      );
+      throw new DatabaseError('Failed to retrieve metrics from database', {
+        originalError: error.message,
+      });
     }
   }
 }

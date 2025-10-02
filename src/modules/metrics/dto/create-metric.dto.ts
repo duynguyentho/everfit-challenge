@@ -48,7 +48,7 @@ export class CreateMetricDto {
 
   @ApiProperty({
     description: 'Date when the metric was recorded',
-    example: '2024-01-15T10:30:00Z',
+    example: new Date().toISOString(),
     type: 'string',
     format: 'date-time',
   })

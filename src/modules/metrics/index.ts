@@ -20,7 +20,6 @@ export {
 
 export {
   DISTANCE_CONVERSION_FACTORS,
-  TEMPERATURE_CONVERSION_FACTORS,
   CHART_PERIODS,
   DEFAULT_PAGINATION,
 } from './const/metrics.const';

@@ -8,12 +8,6 @@ export const DISTANCE_CONVERSION_FACTORS = {
   [DistanceUnit.YARD]: 0.9144,
 } as const;
 
-export const TEMPERATURE_CONVERSION_FACTORS = {
-  [TemperatureUnit.CELSIUS]: 1,
-  [TemperatureUnit.FAHRENHEIT]: 'formula',
-  [TemperatureUnit.KELVIN]: 'formula',
-} as const;
-
 export const CHART_PERIODS = {
   ONE_MONTH: '1',
   TWO_MONTHS: '2',
